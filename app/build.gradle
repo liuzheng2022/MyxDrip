@@ -69,6 +69,22 @@ def getLocalProperty(String propertyName) {
 android {
     compileSdkVersion 29
 
+    def ksStoreFile = (getLocalProperty('STORE_FILE') ?: '').toString().trim()
+    def ksStorePassword = (getLocalProperty('STORE_PASSWORD') ?: '').toString().trim()
+    def ksKeyAlias = (getLocalProperty('KEY_ALIAS') ?: '').toString().trim()
+    def ksKeyPassword = (getLocalProperty('KEY_PASSWORD') ?: '').toString().trim()
+
+    signingConfigs {
+        release {
+            if (ksStoreFile && ksStorePassword && ksKeyAlias && ksKeyPassword) {
+                storeFile = file(ksStoreFile)
+                storePassword = ksStorePassword
+                keyAlias = ksKeyAlias
+                keyPassword = ksKeyPassword
+            }
+        }
+    }
+
     dexOptions {
         javaMaxHeapSize "3g"
     }
@@ -158,6 +174,7 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'),
                     'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
         debug {
             minifyEnabled true
