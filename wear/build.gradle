@@ -5,11 +5,10 @@ apply from: '../common.gradle'
 android {
     compileSdkVersion 29
 
-    def envVal(String n) { System.getenv(n) ?: '' }
-    def wStoreFile = envVal('STORE_FILE').trim()
-    def wStorePassword = envVal('STORE_PASSWORD').trim()
-    def wKeyAlias = envVal('KEY_ALIAS').trim()
-    def wKeyPassword = envVal('KEY_PASSWORD').trim()
+    def wStoreFile = (System.getenv('STORE_FILE') ?: '').toString().trim()
+    def wStorePassword = (System.getenv('STORE_PASSWORD') ?: '').toString().trim()
+    def wKeyAlias = (System.getenv('KEY_ALIAS') ?: '').toString().trim()
+    def wKeyPassword = (System.getenv('KEY_PASSWORD') ?: '').toString().trim()
 
     signingConfigs {
         release {
