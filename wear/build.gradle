@@ -4,6 +4,24 @@ apply from: '../common.gradle'
 
 android {
     compileSdkVersion 29
+
+    def envVal(String n) { System.getenv(n) ?: '' }
+    def wStoreFile = envVal('STORE_FILE').trim()
+    def wStorePassword = envVal('STORE_PASSWORD').trim()
+    def wKeyAlias = envVal('KEY_ALIAS').trim()
+    def wKeyPassword = envVal('KEY_PASSWORD').trim()
+
+    signingConfigs {
+        release {
+            if (wStoreFile && wStorePassword && wKeyAlias && wKeyPassword) {
+                storeFile = file(wStoreFile)
+                storePassword = wStorePassword
+                keyAlias = wKeyAlias
+                keyPassword = wKeyPassword
+            }
+        }
+    }
+
     lintOptions {
         checkReleaseBuilds false
 //        abortOnError false
@@ -70,6 +88,7 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'),
                     'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
 
